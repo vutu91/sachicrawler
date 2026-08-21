@@ -1,0 +1,219 @@
+Route::get('/tin-tuc-thi-truong/taseco-land-ky-ket-bien-ban-voi-doanh-nghiep-dai-loan', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/du-an-khu-nha-o-hai-yen-du-an-thuoc-khu-tai-dinh-cu-hai-yendau-tu-xay-dung-cac-san-pham-shophousenha-lien-kebiet-thu.', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/hanh-trinh-tai-sinh-sau-sieu-bao-yagi-cua-khach-san-a-la-carte-ha-long-bay', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/khach-san-a-la-carte-ha-long', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/toa-nha-han-jardin--tam-diem-thinh-vuong-�chat-song-xung-tam', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/taseco-land-ky-ket-hop-dong-voi-osaka-tai-khu-cong-nghiep-taseco-dong-van-3', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/taseco-land-lot-top-10-doanh-nghiep-bat-dong-san-trien-vong-nhat-2025-va-top-10-khu-nghi-duong-tot-nhat-2024', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/taseco-land-to-chuc-thanh-cong-dai-hoi-dong-co-dong-thuong-nien-2025', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/ha-noigia-nha-da-tang-khoang-10-so-voi-cach-day-1-nam', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/quang-ninh-��thi-truong-bat-dong-san-moi-noi-day-soi-dong', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/khu-do-thi-ngoai-giao-doan-thu-hut-dau-tu-nho-so-huu-vi-tri-“vang”', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/thong-bao-ve-viec-thay-doi-logo-va-bo-nhẬn-dien-thuong-hieu-cua-taseco-land', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/canh-bao-chayno-cuc-nong-dieu-hoa', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/khuyen-nghi-toi-toan-the-cu-dan-ve-viec-tang-cuong-cong-tac-phong-chay-chua-chay-(pccc)', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/dau-gia-thanh-cong-du-an-khu-do-thi-moipho-di-bo-trung-tam-voi-tren-1.367-ty-dong', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/taseco-land-tiep-tuc-trung-thau-du-an-dai-do-thi-tai-bac-ninh', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/taseco-land-trung-thau-du-an-lon-tai-bac-ninh', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/du-lich-thanh-hoa-dat-top-ca-nuocbat-dong-san-chuan-bi-but-pha', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/thuc-tien-do-7-du-an-lon-quy-mo-100.000', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/central-riverside-diem-den-dau-tu-bat-dong-san-tai-thanh-hoa', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/long-bien-central-can-ho-hang-sang-theo-phong-cach-resort-cho-gioi-tinh-hoa', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-thi-truong/long-bien-central-he-lo-chuan-muc-song-sang-vuot-troi-tai-ha-noi', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/le-ky-ket-hop-dong-dich-vu-quan-ly-vẬn-hanh-toa-nhadao-tao-va-chuyen-giao-quy-trinh-quan-ly', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/chinh-thuc-van-hanh-dich-vu-quan-ly-van-hanh-tai-toa-nha-an-binh-complex-n02t1-ngoai-giao-doan-', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/le-ky-ket-hop-dong-dich-vu-quan-ly-vẬn-hanh-tai-toa-nha-taseco-complex-n03t2-ngoai-giao-doan', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/thanh-tuu-cua-van-hanh-dich-vu-quan-ly-van-hanh-tai-toa-nha-an-binh-complex-n02t1-ngoai-giao-doan-sau-1-nam', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/dien-tẬp-phong-chay-chua-chay-tai-toa-nha-taseco-complex', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/lucky-cafe-', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/khai-truong-circle-k-tai-toa-nha-taseco-complex', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/khai-truong-vinmarttai-taseco-complex', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/8-ly-do-khi-chon-mot-nha-quan-ly-bat-dong-san', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/giai-phap-trong-quan-ly-vẬn-hanh-toa-nha', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/vai-tro-nguon-nhan-luc-trong-quan-ly-vẬn-hanh-toa-nha-chung-cu', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/dao-tao-noi-bo', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/TASECO-so-ket-06-thang', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/hoi-nghi-taseco ', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/TASECO-chung-chi-thuong-hieu', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/vui-choi', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/phan-mem-quan-ly', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/du-lich-2017-1', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/imcs-chuc-mung-sinh-nhat-nhan-vien-1', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/du-lich-da-nang-2', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/imcs-chuc-mung-sinh-nhat-thang-11', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/imcs-la-don-vi-du-dieu-kien-quan-lyvẬn-hanh-nha-chung-cu', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/imcs-to-chuc-sinh-nhat-quy-i-cho-toan-the-can-bo-nhan-vien', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/to-chuc-tap-huan-pccc-tai-toa-nha-n02t1', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/lucky-fitness-yoga-chuong-trinh-hoat-dong-thang-3', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/hotpot-world-uu-dai-ngay-he-2018', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/bao-hiem-chay-no-bat-buoc-doi-voi-nha-chung-cu', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/he-thong-bao-chay-tot-den-may-van-can-y-thuc-cua-nguoi-dan-', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/dau-tu-nguon-nhan-luc-�vinacs-huong-toi-thach-thuc-moi', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/taseco-airs-to-chuc-dhdcd-thuong-nien-nam-2018', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/to-chuc-thanh-cong-hoi-nghi-nha-chung-cu-toa-n02t1-lan-dau', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/to-chuc-thanh-cong-hoi-nghi-nha-chung-cu-toa-n03t2-lan-dau', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/hanh-trinh-ha-long-tuan-chau-', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/taseco-land-to-chuc-hoi-nghi-so-ket-hdkd-06-thang-dau-nam-2018', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/coworking-space-viet-nam-dang-nam-trong-tay-ai', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/nha-hang-the-gio-lau-mo-cua-tro-lai', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/thong-nhat-ve-ban-giao-kinh-phi-bao-tri-voi-ban-quan-tri-n03t2', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/le-chuyen-giao-kinh-phi-bao-tri-toa-nha-taseco-complex', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/khac-phuc-tinh-trang-bao-chay-gia-nhu-the-nao', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/van-hanh-toa-nha“long-tin-so-y-trao-nham-cho”!', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/ha-noi-ton-tai-ca-tram-vu-tranh-chap-chung-cugiai-quyet-the-nao', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/phan-biet-phi-dich-vu-chung-cu-va-phi-bao-tri-nha-chung-cu', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/thong-bao-khai-truong-to-hop-dich-vu-', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/cac-hoat-dong-noi-bat-trong-buoi-khai-truong-to-hop-dich-vu', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/nha-hang-lucky-cafe-restaurant-dia-diem-ly-tuong-de-to-chuc-be-giang', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/ngay-quoc-te-thieu-nhi-nhu-vuon-co-tich-o-imcs', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/lucky-fitness-to-chuc-hoi-thao-dinh-tuyen-trong-yoga', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/imcs-to-chuc-buoi-dao-tao-an-toan-ve-sinh-lao-dong-2019', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/taseco-airs-(astchuan-bi-chi-tra-co-tuc-dot-1-2019-ty-le-20', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/taseco-airs-tang-cuong-suc-manh-quan-tri-voi-viec-bau-bo-sung-them-02-thanh-vien-hdqt', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/pho-bo-lucky-duoc-vinh-danh-trong-dem-gala--ngay-cua-phonam-2019', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/cong-tac-phong-chong-dich-viem-phoi-do-virus-corona', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/cong-tac-dam-bao-ve-sinh-cac-vi-tri-cong-cong-phong-ncov', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/tang-cuong-cac-cong-tac-phong-chong-dich-covid19', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/-taseco-trao-tang-500-trieu-ho-tro-phong-chong-dich-covid19-cho-benh-vien-dai-hoc-y-ha-noi', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/-taseco-land-trao-tang-200-trieu-dong-ho-tro-cong-tac-phong-chong-dich-benh-covid19', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/taseco-ung-ho-50.000-suat-an-toi-khu-cach-ly-tap-trung-tai-ha-noi', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/vinacs-cam-ranh-ung-ho-400-suat-an-cho-khu-vuc-cach-ly-tẬp-trung', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/cong-tac-dao-tao-va-nang-cao-nang-cao-nang-luc-quan-ly-vẬn-hanh', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/PCCC-2020', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/du-an-cao-thu-3-ha-noi-tay-ho-tay-landmark-55-ve-tay-taseco-group', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/imcs-khai-truong-van-phong-giao-dich-moi', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/cong-tac-dao-tao-va-nang-cao-ky-nang-cho-cbnv-imcs', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/chuc-mung-ngay-quoc-te-phu-nu-83', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/cong-tac-dao-tao-nghiep-vu-quan-ly-vẬn-hanh-nha-chung-cu-cho-doi-tac', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/le-ky-ket-hop-tac-quan-ly-vẬn-hanh-khoi-dich-vu-thuong-mai-va-van-phong-tai-du-an-han-jardin', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/dao-tao-nang-cao-nghiep-vu-chuyen-mon-cbnv-giam-sat-ky-thuẬt', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/dao-tao-nang-cao-nghiep-vu-quan-ly-vẬn-hanh-nha-chung-cu-2024', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/dao-tao-va-nang-cao-chuyen-mon-huan-luyen-vien-lucky-fitness', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/imcs-dao-tao-chuyen-mon-nghiep-vu-quan-ly-vẬn-hanh-nha-chung-cu', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/thanh-nien-taseco-chung-suc-vi-cong-dong', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/imcs-to-chuc-hoi-nghi-nguoi-lao-dong-va-doi-thoai-dinh-ky-nam-2025', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/tẬp-huan-phong-chay-chua-chay-tai-toa-nha-n01t4', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/hoi-nghi-nha-chung-cu-toa-nha-n02t1-nam-2025', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/imcs-to-chuc-huan-luyen-an-toanve-sinh-lao-dong-nam-2025-cho-can-bo-nhan-vien', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/doi-ngu-ky-thuẬt-imcs-�tẬn-tam-kiem-trabao-tri-thiet-bi-vẬn-hanh-toa-nha', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/imcs-vinh-du-dat-hai-chung-nhẬn-iso-14001:2015-va-iso-45001:2018', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/taseco-chung-tay-ung-ho-gan-12-ty-dong-cho-dong-bao-bi-thiet-hai-do-thien-tailu-lut', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/doi-ngu-qlvh-imcs-�chu-dong-phong-chong-bao-so-10', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/kham-suc-khoe-dinh-ky-nam-2025-cham-lo-suc-khoe-toan-dien-cho-nguoi-lao-dong', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/taseco-group-�20-nam-kien-tao-gia-trivinh-du-don-nhẬn-huan-chuong-lao-dong-hang-nhi', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/dien-tẬp-phong-chay-chua-chay-tai-toa-nha-icon4-nam-2025', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/tap-doan-taseco-lan-toa-yeu-thuong-�trao-gui-mai-am-tinh-nghia-nhan-dip-nam-moi-2026', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/khuyen-nghi-phong-chay-chua-chay-(pccctu-ban-quan-ly-toa-nha', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/mcs-to-chuc-tẬp-huan-nghiep-vu-pccc-va-qlvh-toa-nha-dip-tet-nguyen-dan', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/chao-mung-ky-niem-10-nam-thanh-lẬp-imcs-15-03-2016-15-03-2026', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/cac-bien-phap-pccc-mua-nang-nong', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc-imcs/doi-ngu-ky-thuẬt-imcs-kiem-tra-nhiet-do-an-toan-he-thong-dien-va-cac-thiet-bi-tai-toa-nha', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});

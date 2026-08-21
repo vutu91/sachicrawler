@@ -1,0 +1,9 @@
+Route::get('/tin-tuc/tap-doan-geleximco-khoi-cong-du-an-cang-cai-mep-ha', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc/trung-tam-trai-nghiem-al', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc/hop-tac-dao-tao', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc/tap-doan-geleximco', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});
+
+Route::get('/tin-tuc/chuong-trinh-hoc-bong-geleximco', function(){return Redirect::to('/[DIEN_LINK_MOI_VAO_DAY]', 301);});

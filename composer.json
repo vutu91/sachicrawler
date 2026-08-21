@@ -1,0 +1,8 @@
+{
+    "require": {
+        "guzzlehttp/guzzle": "^8.0",
+        "symfony/dom-crawler": "^7.4",
+        "symfony/css-selector": "^7.4",
+        "aws/aws-sdk-php": "^3.393"
+    }
+}
