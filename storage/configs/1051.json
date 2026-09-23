@@ -1,0 +1,46 @@
+{
+    "project_code": "1051",
+    "mode": "mode2",
+    "mode1_category": "1",
+    "manual_links": "",
+    "categories": [
+        "5"
+    ],
+    "main_urls": [
+        "https:\/\/haewon.vn\/tin-tuc"
+    ],
+    "page_patterns": [
+        "https:\/\/haewon.vn\/tin-tuc\/page\/*"
+    ],
+    "article_patterns": [
+        "https:\/\/haewon.vn\/*"
+    ],
+    "list_box_selectors": [
+        "#main.site-main"
+    ],
+    "list_thumb_selectors": [
+        "img"
+    ],
+    "list_date_selectors": [
+        ".entry-date"
+    ],
+    "list_summary_selectors": [
+        ".entry-content"
+    ],
+    "field_keys": [
+        "title",
+        "content",
+        ""
+    ],
+    "field_selectors": [
+        "h1.entry-title",
+        ".entry-content",
+        ""
+    ],
+    "field_excludes": [
+        "",
+        "",
+        ""
+    ],
+    "updated_at": "2026-09-11 11:02:37"
+}

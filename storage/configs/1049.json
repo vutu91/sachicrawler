@@ -1,0 +1,46 @@
+{
+    "project_code": "1049",
+    "mode": "mode2",
+    "mode1_category": "1",
+    "manual_links": "",
+    "categories": [
+        "6"
+    ],
+    "main_urls": [
+        "https:\/\/imcs.vn\/tin-tuc-imcs.html"
+    ],
+    "page_patterns": [
+        "https:\/\/imcs.vn\/tin-tuc-imcs.html?page=*"
+    ],
+    "article_patterns": [
+        "https:\/\/imcs.vn\/tin-tuc-imcs\/*"
+    ],
+    "list_box_selectors": [
+        ".main_list_news"
+    ],
+    "list_thumb_selectors": [
+        ".panel_img img"
+    ],
+    "list_date_selectors": [
+        ""
+    ],
+    "list_summary_selectors": [
+        ".panel_txt p"
+    ],
+    "field_keys": [
+        "title",
+        "content",
+        ""
+    ],
+    "field_selectors": [
+        ".news_dtw h1",
+        ".news_dtw",
+        ""
+    ],
+    "field_excludes": [
+        "",
+        "h1,.news_social clearfix",
+        ""
+    ],
+    "updated_at": "2026-09-11 11:36:19"
+}

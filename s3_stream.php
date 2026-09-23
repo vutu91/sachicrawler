@@ -1,5 +1,7 @@
 <?php
 
+// D:\laragon\www\1-sachicrawler\s3_stream.php
+
 require __DIR__ . '/vendor/autoload.php';
 
 use Aws\S3\S3Client;
@@ -28,13 +30,14 @@ if (empty($projectCode)) {
     exit;
 }
 
-$uploadsBaseDir = rtrim(__DIR__, '/\\') . '/public_new/uploads';
+$publicNewDir = rtrim(__DIR__, '/\\') . '/public_new';
 
-if (!is_dir($uploadsBaseDir)) {
-    sendStreamLog("Lỗi: Thư mục uploads không tồn tại: {$uploadsBaseDir}", "error");
+if (!is_dir($publicNewDir)) {
+    sendStreamLog("Lỗi: Thư mục public_new không tồn tại: {$publicNewDir}", "error");
     exit;
 }
 
+// Quét toàn bộ file trong các thư mục uploads, mediums, thumbs
 function getFileList($dir) {
     if (!is_dir($dir)) return [];
     $files = [];
@@ -50,22 +53,22 @@ function getFileList($dir) {
     return $files;
 }
 
-$uploadFiles = getFileList($uploadsBaseDir);
+$allFiles = getFileList($publicNewDir);
 
-if (empty($uploadFiles)) {
-    sendStreamLog("Không tìm thấy file nào trong thư mục uploads: {$uploadsBaseDir}", "error");
+if (empty($allFiles)) {
+    sendStreamLog("Không tìm thấy file nào trong thư mục public_new!", "error");
     exit;
 }
 
-sendStreamLog("Khởi tạo kết nối S3 & Quét thư mục local...", "info");
+sendStreamLog("Khởi tạo kết nối S3 & Quét file local...", "info");
 sendStreamLog("Mã dự án (AWS_ROOT): {$projectCode}", "info");
-sendStreamLog("Tìm thấy tổng cộng: " . count($uploadFiles) . " file cần xử lý.", "info");
+sendStreamLog("Tìm thấy tổng cộng: " . count($allFiles) . " file cần upload.", "info");
 
 try {
     $s3Client = new S3Client([
-        'version' => 'latest',
-        'region'  => $s3Config['region'],
-        'endpoint' => $s3Config['endpoint'],
+        'version'     => 'latest',
+        'region'      => $s3Config['region'],
+        'endpoint'    => $s3Config['endpoint'],
         'use_path_style_endpoint' => true,
         'credentials' => [
             'key'    => $s3Config['access_key'],
@@ -77,70 +80,16 @@ try {
     exit;
 }
 
-function processImageVariants(string $uploadPath): array {
-    $relPath = ltrim(str_replace('\\', '/', substr($uploadPath, strlen(rtrim(__DIR__, '/\\') . '/public_new/uploads'))), '/');
-    $mediumPath = rtrim(__DIR__, '/\\') . '/public_new/mediums/' . $relPath;
-    $thumbPath  = rtrim(__DIR__, '/\\') . '/public_new/thumbs/' . $relPath;
-
-    $mediumDir = dirname($mediumPath);
-    $thumbDir  = dirname($thumbPath);
-
-    if (!is_dir($mediumDir)) mkdir($mediumDir, 0777, true);
-    if (!is_dir($thumbDir))  mkdir($thumbDir, 0777, true);
-
-    $fileContent = file_get_contents($uploadPath);
-    $sourceImg = @imagecreatefromstring($fileContent);
-
-    if ($sourceImg !== false) {
-        imagepalettetotruecolor($sourceImg);
-
-        resizeAndSaveWebp($sourceImg, $uploadPath, 1600, 1600, 85);
-        resizeAndSaveWebp($sourceImg, $mediumPath, 800, 800, 80);
-        resizeAndSaveWebp($sourceImg, $thumbPath, 400, 400, 75);
-
-        imagedestroy($sourceImg);
-    } else {
-        @copy($uploadPath, $mediumPath);
-        @copy($uploadPath, $thumbPath);
-    }
-
-    return [
-        'uploads' => ['path' => $uploadPath, 'rel' => 'uploads/' . $relPath],
-        'mediums' => ['path' => $mediumPath, 'rel' => 'mediums/' . $relPath],
-        'thumbs'  => ['path' => $thumbPath,  'rel' => 'thumbs/' . $relPath],
-    ];
-}
-
-function resizeAndSaveWebp($sourceImg, string $targetPath, int $maxW, int $maxH, int $quality): void {
-    $origW = imagesx($sourceImg);
-    $origH = imagesy($sourceImg);
-
-    if ($origW <= $maxW && $origH <= $maxH) {
-        imagewebp($sourceImg, $targetPath, $quality);
-        return;
-    }
-
-    $ratio = min($maxW / $origW, $maxH / $origH);
-    $newW = (int)round($origW * $ratio);
-    $newH = (int)round($origH * $ratio);
-
-    $resizedImg = imagecreatetruecolor($newW, $newH);
-    imagealphablending($resizedImg, false);
-    imagesavealpha($resizedImg, true);
-
-    imagecopyresampled($resizedImg, $sourceImg, 0, 0, 0, 0, $newW, $newH, $origW, $origH);
-    imagewebp($resizedImg, $targetPath, $quality);
-    imagedestroy($resizedImg);
-}
-
+// Chuẩn bị danh sách Task upload
 $allUploadTasks = [];
-sendStreamLog("--- Đang xử lý Convert & Resize ảnh (uploads, mediums, thumbs) ---", "info");
-
-foreach ($uploadFiles as $uploadFile) {
-    $variants = processImageVariants($uploadFile);
-    foreach ($variants as $v) {
-        $allUploadTasks[] = $v;
-    }
+foreach ($allFiles as $filePath) {
+    // Lấy relative path ngắn gọn (vd: uploads/2026/09/abc.webp)
+    $relPath = ltrim(str_replace('\\', '/', substr($filePath, strlen($publicNewDir))), '/');
+    
+    $allUploadTasks[] = [
+        'path' => $filePath,
+        'rel'  => $relPath
+    ];
 }
 
 $successCount = 0;
@@ -159,7 +108,7 @@ $commands = function () use ($allUploadTasks, $s3Client, $s3Config, $projectCode
             'Key'         => $s3Key,
             'SourceFile'  => $task['path'],
             'ACL'         => 'public-read',
-            'ContentType' => mime_content_type($task['path']) ?: 'image/webp',
+            'ContentType' => 'image/webp',
         ]);
     }
 };
@@ -168,7 +117,7 @@ $completed = 0;
 
 $pool = new CommandPool($s3Client, $commands(), [
     'concurrency' => $concurrency,
-    'fulfilled' => function ($result, $iteratorIndex) use (&$completed, &$successCount, $total, $s3Config, $allUploadTasks, $projectCode) {
+    'fulfilled'   => function ($result, $iteratorIndex) use (&$completed, &$successCount, $total, $s3Config, $allUploadTasks, $projectCode) {
         $completed++;
         $successCount++;
         
@@ -178,7 +127,7 @@ $pool = new CommandPool($s3Client, $commands(), [
 
         sendStreamLog("[{$completed}/{$total}] Thành công: {$s3Key}", "success", ['_url' => $fileUrl]);
     },
-    'rejected' => function ($reason, $iteratorIndex) use (&$completed, &$failCount, $total, $allUploadTasks, $projectCode) {
+    'rejected'    => function ($reason, $iteratorIndex) use (&$completed, &$failCount, $total, $allUploadTasks, $projectCode) {
         $completed++;
         $failCount++;
 

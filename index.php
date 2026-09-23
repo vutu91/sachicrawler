@@ -1,3 +1,5 @@
+<!-- D:\laragon\www\1-sachicrawler\index.php -->
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -13,9 +15,18 @@
                 <h1 class="text-2xl font-bold text-emerald-600">SachiCrawler Engine (PHP 8.3)</h1>
                 <p class="text-slate-500 text-sm">Chạy trên miền: <code class="bg-slate-200 text-emerald-800 px-2 py-0.5 rounded font-mono">http://1-sachicrawler.l/</code></p>
             </div>
-            <button type="button" onclick="clearSavedData()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs font-semibold transition-colors">
-                🔄 Xóa bộ nhớ đệm Form
-            </button>
+            
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-slate-300 shadow-sm">
+                    <label for="project_select" class="text-xs font-bold text-slate-600 whitespace-nowrap">📂 Chọn dự án:</label>
+                    <select id="project_select" onchange="loadProjectConfig(this.value)" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs font-semibold text-emerald-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="">-- Chọn dự án cũ --</option>
+                    </select>
+                </div>
+                <button type="button" onclick="clearSavedData()" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs font-semibold transition-colors">
+                    🔄 Xóa bộ nhớ đệm Form
+                </button>
+            </div>
         </header>
 
         <form id="crawlerForm" class="space-y-6">
@@ -64,7 +75,6 @@
                 <div id="selectorContainer" class="space-y-3"></div>
             </div>
 
-            <!-- Cụm Nút bấm chính + Mã dự án góc bên phải -->
             <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
                 <div class="flex flex-wrap gap-3 items-center">
                     <button type="button" onclick="runProcess('list_links')" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold text-sm shadow-sm transition-colors">
@@ -98,7 +108,99 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             restoreFormState();
+            fetchProjectList();
         });
+
+        // Lấy danh sách dự án từ storage/configs
+        function fetchProjectList() {
+            fetch('process.php?action=get_configs')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success && data.projects) {
+                        const select = document.getElementById('project_select');
+                        select.innerHTML = '<option value="">-- Chọn dự án cũ --</option>';
+                        data.projects.forEach(code => {
+                            const option = document.createElement('option');
+                            option.value = code;
+                            option.textContent = code;
+                            select.appendChild(option);
+                        });
+                    }
+                }).catch(e => console.error('Lỗi danh sách dự án:', e));
+        }
+
+        // Tải cấu hình khi chọn dự án từ Select
+        function loadProjectConfig(projectCode) {
+            if (!projectCode) return;
+
+            fetch(`process.php?action=load_config&code=${encodeURIComponent(projectCode)}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.project_code) {
+                        applyConfigToForm(data);
+                        saveFormState();
+                        appendLog(`Đã tải cấu hình dự án [${projectCode}] thành công!`, 'success');
+                    }
+                }).catch(e => alert('Không thể tải cấu hình dự án này!'));
+        }
+
+        // Gán dữ liệu cấu hình vào Form UI
+        function applyConfigToForm(data) {
+            if (data.project_code) document.getElementById('project_code').value = data.project_code;
+            if (data.mode) {
+                const radio = document.querySelector(`input[name="mode"][value="${data.mode}"]`);
+                if (radio) radio.checked = true;
+            }
+            toggleMode();
+
+            if (data.manual_links !== undefined) document.getElementById('manual_links').value = data.manual_links;
+            if (data.mode1_category !== undefined) document.getElementById('mode1_category').value = data.mode1_category;
+
+            const catContainer = document.getElementById('categoryContainer');
+            catContainer.innerHTML = '';
+
+            const categories = data.categories || [];
+            const mainUrls = data.main_urls || [];
+            const pagePatterns = data.page_patterns || [];
+            const articlePatterns = data.article_patterns || [];
+            const listBoxSel = data.list_box_selectors || [];
+            const listThumbSel = data.list_thumb_selectors || [];
+            const listDateSel = data.list_date_selectors || [];
+            const listSummarySel = data.list_summary_selectors || [];
+
+            if (mainUrls.length > 0) {
+                for (let k = 0; k < mainUrls.length; k++) {
+                    addCategoryGroup(
+                        categories[k] || '1',
+                        mainUrls[k] || '',
+                        pagePatterns[k] || '',
+                        articlePatterns[k] || '',
+                        listBoxSel[k] || '',
+                        listThumbSel[k] || '',
+                        listDateSel[k] || '',
+                        listSummarySel[k] || ''
+                    );
+                }
+            } else {
+                addCategoryGroup();
+            }
+
+            const selContainer = document.getElementById('selectorContainer');
+            selContainer.innerHTML = '';
+
+            const keys = data.field_keys || [];
+            const selectors = data.field_selectors || [];
+            const excludes = data.field_excludes || [];
+
+            if (keys.length > 0) {
+                for (let i = 0; i < keys.length; i++) {
+                    if (keys[i] || selectors[i]) {
+                        createFieldRow(keys[i], selectors[i], excludes[i] || '');
+                    }
+                }
+            }
+            ensureTrailingEmptyRow();
+        }
 
         function toggleMode() {
             const mode = document.querySelector('input[name="mode"]:checked').value;
@@ -355,7 +457,10 @@
                 
                 data.links.forEach((item, idx) => {
                     const linkUrl = typeof item === 'object' ? item.url : item;
-                    const catVal = typeof item === 'object' ? item.category : '';
+                    // Sửa cách lấy category trong JS Log
+                    const catVal = typeof item === 'object' 
+                        ? (Array.isArray(item.categories) ? item.categories.join(',') : (item.category || 1)) 
+                        : '';
                     const itemDiv = document.createElement('div');
                     itemDiv.innerHTML = `<span class="text-slate-500">${idx + 1}.</span> <span class="text-amber-400 font-bold">[Category #${catVal}]</span> <a href="${linkUrl}" target="_blank" class="hover:underline">${linkUrl}</a>`;
                     linkListContainer.appendChild(itemDiv);
@@ -412,7 +517,10 @@
 
                 function read() {
                     reader.read().then(({ done, value }) => {
-                        if (done) return;
+                        if (done) {
+                            fetchProjectList(); // Cập nhật lại danh sách dự án khi chạy xong
+                            return;
+                        }
                         const text = decoder.decode(value);
                         const lines = text.split("\n\n");
                         lines.forEach(line => {

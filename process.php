@@ -1,4 +1,7 @@
 <?php
+
+// D:\laragon\www\1-sachicrawler\process.php
+
 set_time_limit(0);
 ignore_user_abort(true);
 
@@ -59,6 +62,15 @@ function parseFormattedDate(?string $rawDate): string {
 }
 
 function createSlug(string $str): string {
+    // 1. Loại bỏ các thẻ HTML
+    $str = strip_tags($str);
+    
+    // 2. Chuyển đổi HTML entities (&amp; -> &)
+    $str = html_entity_decode($str, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+    // 3. LOẠI BỎ CHUỖI RÁC TỪ WORDPRESS COMMENT
+    $str = preg_replace('/leave\s+a\s+comment/i', '', $str);
+
     $str = trim(mb_strtolower($str, 'UTF-8'));
     $unicode = [
         'a' => 'á|à|ả|ã|ạ|ă|ắ|ằ|ẳ|ẵ|ặ|â|ấ|ầ|ẩ|ẫ|ậ',
@@ -115,6 +127,58 @@ $client = new Client([
     'headers' => ['User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36']
 ]);
 
+// --- BỔ SUNG: Xử lý lưu & tải cấu hình dự án ---
+$configsDir = $storageDir . '/configs';
+if (!is_dir($configsDir)) {
+    mkdir($configsDir, 0777, true);
+}
+
+// 1. Tự động lưu cấu hình chạy hiện tại theo mã dự án
+if (in_array($action, ['list_links', 'crawl_test', 'crawl_all'])) {
+    $configPayload = [
+        'project_code'          => $projectCode,
+        'mode'                  => $_POST['mode'] ?? 'mode2',
+        'mode1_category'        => $_POST['mode1_category'] ?? 1,
+        'manual_links'          => $_POST['manual_links'] ?? '',
+        'categories'            => $_POST['categories'] ?? [],
+        'main_urls'             => $_POST['main_urls'] ?? [],
+        'page_patterns'         => $_POST['page_patterns'] ?? [],
+        'article_patterns'      => $_POST['article_patterns'] ?? [],
+        'list_box_selectors'    => $_POST['list_box_selectors'] ?? [],
+        'list_thumb_selectors'  => $_POST['list_thumb_selectors'] ?? [],
+        'list_date_selectors'   => $_POST['list_date_selectors'] ?? [],
+        'list_summary_selectors' => $_POST['list_summary_selectors'] ?? [],
+        'field_keys'            => $_POST['field_keys'] ?? [],
+        'field_selectors'       => $_POST['field_selectors'] ?? [],
+        'field_excludes'        => $_POST['field_excludes'] ?? [],
+        'updated_at'            => date('Y-m-d H:i:s')
+    ];
+    file_put_contents($configsDir . '/' . $projectCode . '.json', json_encode($configPayload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+}
+
+// 2. API lấy danh sách file cấu hình dự án
+if ($action === 'get_configs') {
+    header('Content-Type: application/json');
+    $files = glob($configsDir . '/*.json');
+    $projects = array_map(fn($f) => pathinfo($f, PATHINFO_FILENAME), $files);
+    echo json_encode(['success' => true, 'projects' => $projects]);
+    exit;
+}
+
+// 3. API đọc cấu hình dự án được chọn
+if ($action === 'load_config') {
+    header('Content-Type: application/json');
+    $targetCode = trim($_GET['code'] ?? '');
+    $configFile = $configsDir . '/' . $targetCode . '.json';
+    if (!empty($targetCode) && file_exists($configFile)) {
+        echo file_get_contents($configFile);
+    } else {
+        echo json_encode(['success' => false, 'message' => 'Cấu hình không tồn tại']);
+    }
+    exit;
+}
+// --- KẾT THÚC BỔ SUNG ---
+
 if ($action === 'list_links') {
     $foundLinks = [];
 
@@ -157,8 +221,8 @@ if ($action === 'list_links') {
             if (empty($mainUrl) || empty($articlePattern)) continue;
             if (!filter_var($mainUrl, FILTER_VALIDATE_URL)) continue;
 
-            $articleRegex = '#^' . str_replace('\*', '([^/]+)', preg_quote($articlePattern, '#')) . '$#i';
-            $pageRegex = !empty($pagePattern) ? '#^' . str_replace('\*', '([^/]+)', preg_quote($pagePattern, '#')) . '$#i' : null;
+            $articleRegex = '#^' . str_replace('\*', '.*', preg_quote($articlePattern, '#')) . '$#i';
+            $pageRegex = !empty($pagePattern) ? '#^' . str_replace('\*', '.*', preg_quote($pagePattern, '#')) . '$#i' : null;
 
             sendLog("--- Đang quét Bộ danh mục #" . ($k + 1) . " [Category #{$category}]: {$mainUrl} ---");
 
@@ -198,15 +262,32 @@ if ($action === 'list_links') {
                         });
                     }
 
-                    $scopeCrawler = (!empty($listBoxSel) && $crawler->filter($listBoxSel)->count() > 0)
-                        ? $crawler->filter($listBoxSel)->first()
-                        : $crawler;
+                    // SỬA TỪ DÒNG 190 ĐẾN DÒNG 240
+                    // SỬA: Xác định chính xác Node bài viết bên trong Box List
+                    if (!empty($listBoxSel) && $crawler->filter($listBoxSel)->count() > 0) {
+                        // Tìm các thẻ <li> hoặc bài viết bên trong Box List selector
+                        $boxNode = $crawler->filter($listBoxSel);
+                        $articleNodes = $boxNode->filter('li'); 
+                        
+                        // Fallback nếu trong Box không dùng thẻ <li>
+                        if ($articleNodes->count() === 0) {
+                            $articleNodes = $boxNode->filter('article, .item, .panel_txt, a[href]');
+                        }
+                    } else {
+                        $articleNodes = $crawler->filter('article');
+                        if ($articleNodes->count() === 0) {
+                            $articleNodes = $crawler->filter('.main_list_news ul li, .col-md-8, .post, .entry');
+                        }
+                    }
 
-                    $scopeCrawler->filter('.col-md-8')->each(function (Crawler $contentNode) use (&$foundLinks, &$categoryLinks, &$pageFoundCount, $articleRegex, $category, $listThumbSel, $listDateSel, $listSummarySel, $pageUrl) {
-                        $linkNode = $contentNode->filter('a');
+                    $articleNodes->each(function (Crawler $contentNode) use (&$foundLinks, &$categoryLinks, &$pageFoundCount, $articleRegex, $category, $listThumbSel, $listDateSel, $listSummarySel, $pageUrl) {
+                        $linkNode = $contentNode->filter('a[href]');
                         if ($linkNode->count() === 0) return;
 
-                        $href = $linkNode->first()->attr('href');
+                        // Ưu tiên lấy link bài viết trong tiêu đề h2/h1 hoặc thẻ link đầu tiên
+                        $titleLink = $contentNode->filter('.entry-title a, h2 a, h1 a');
+                        $href = ($titleLink->count() > 0) ? $titleLink->first()->attr('href') : $linkNode->first()->attr('href');
+                        
                         if (!$href) return;
 
                         if (strpos($href, 'http') !== 0) {
@@ -236,17 +317,15 @@ if ($action === 'list_links') {
                                     }
                                 }
 
+                                // Sửa logic lấy Ảnh Thumbnail: Tìm trực tiếp trong articleNode
                                 if (!empty($listThumbSel)) {
-                                    $prevNode = $contentNode->previousAll()->first();
-                                    if ($prevNode->count() > 0) {
-                                        $thumbNode = $prevNode->filter($listThumbSel);
-                                        if ($thumbNode->count() > 0) {
-                                            $rawSrc = $thumbNode->first()->attr('src') 
-                                                   ?? $thumbNode->first()->attr('data-src') 
-                                                   ?? $thumbNode->first()->attr('data-original');
-                                            if (!empty($rawSrc)) {
-                                                $extractedThumb = makeAbsoluteUrl($rawSrc, $pageUrl);
-                                            }
+                                    $thumbNode = $contentNode->filter($listThumbSel);
+                                    if ($thumbNode->count() > 0) {
+                                        $rawSrc = $thumbNode->first()->attr('src') 
+                                               ?? $thumbNode->first()->attr('data-src') 
+                                               ?? $thumbNode->first()->attr('data-original');
+                                        if (!empty($rawSrc)) {
+                                            $extractedThumb = makeAbsoluteUrl($rawSrc, $pageUrl);
                                         }
                                     }
                                 }
@@ -376,7 +455,12 @@ if ($action === 'crawl_test' || $action === 'crawl_all') {
                             $nodeHtml = $node->html();
                             $subDom = new \DOMDocument('1.0', 'UTF-8');
                             libxml_use_internal_errors(true);
-                            $subDom->loadHTML('<?xml encoding="utf-8" ?><div>' . mb_convert_encoding($nodeHtml, 'HTML-ENTITIES', 'UTF-8') . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+                            $subDom->loadHTML(
+                                '<?xml encoding="utf-8"?>' .
+                                '<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></head>' .
+                                '<body><div>' . $nodeHtml . '</div></body>',
+                                LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
+                            );
                             libxml_clear_errors();
 
                             $subCrawler = new Crawler($subDom);
@@ -425,10 +509,19 @@ if ($action === 'crawl_test' || $action === 'crawl_all') {
             }
         }
 
-        $extractedTitle = trim($itemData['title'] ?? '');
+        // Lấy title, loại bỏ hoàn toàn HTML tags và làm sạch khoảng trắng
+        $rawTitle = $itemData['title'] ?? '';
+        $extractedTitle = trim(preg_replace('/\s+/', ' ', strip_tags($rawTitle)));
+
+        // Loại bỏ chuỗi rác "Leave a comment" nếu bị dính vào text
+        $extractedTitle = trim(preg_replace('/leave\s+a\s+comment/i', '', $extractedTitle));
+
         if (empty($extractedTitle)) {
             return null;
         }
+
+        // Cập nhật lại giá trị title đã làm sạch vào $itemData
+        $itemData['title'] = $extractedTitle;
 
         $rawDateVal = $itemData['created_at'] ?? $listDate;
         $itemData['created_at'] = parseFormattedDate($rawDateVal);
@@ -455,6 +548,7 @@ if ($action === 'crawl_test' || $action === 'crawl_all') {
             $mainImgUrl = $itemData['og_image'];
         }
 
+        // Làm sạch và xử lý nội dung các trường chi tiết
         foreach ($itemData as $key => $val) {
             if (empty($val) || in_array($key, ['_url', 'categories', 'created_at', 'summary', 'title'])) continue;
 
@@ -472,10 +566,26 @@ if ($action === 'crawl_test' || $action === 'crawl_all') {
             }
         }
 
+        // 1. Ưu tiên lấy ảnh từ danh sách (list_thumb)
         if (!$mainImgUrl && !empty($listThumb)) {
             $mainImgUrl = $listThumb;
         }
 
+        // 2. BỔ SUNG: Nếu vẫn chưa có ảnh, tìm thẻ <img> đầu tiên trong nội dung bài viết
+        if (!$mainImgUrl && !empty($itemData['content'])) {
+            $contentCrawler = new Crawler($itemData['content']);
+            $firstImgNode = $contentCrawler->filter('img');
+            if ($firstImgNode->count() > 0) {
+                $firstImgSrc = $firstImgNode->first()->attr('src')
+                            ?? $firstImgNode->first()->attr('data-src')
+                            ?? $firstImgNode->first()->attr('data-original');
+                if (!empty($firstImgSrc)) {
+                    $mainImgUrl = $firstImgSrc;
+                }
+            }
+        }
+
+        // Tải và lưu ảnh chính
         if ($mainImgUrl) {
             $absMain = makeAbsoluteUrl($mainImgUrl, $url);
             $itemData['_converted_main_image'] = processAndSaveMultiResImages($absMain, $client, $uploadFullDir, $projectCode, $yearDir, $monthDir);
@@ -529,7 +639,7 @@ if ($action === 'crawl_test' || $action === 'crawl_all') {
                     sendLog("({$completedLinks}/{$totalLinks}) -> Bỏ qua bài viết [{$item['url']}] do Title bị rỗng!", "error");
                 }
             },
-            'rejected' => function (RequestException $reason, $index) use (&$completedLinks, $totalLinks, $linksData) {
+            'rejected' => function (\Throwable $reason, $index) use (&$completedLinks, $totalLinks, $linksData) {
                 $completedLinks++;
                 $rawItem = $linksData[$index];
                 $url = is_array($rawItem) ? $rawItem['url'] : $rawItem;
@@ -584,96 +694,127 @@ if ($action === 'crawl_test' || $action === 'crawl_all') {
     $reversedResults = array_reverse($results);
 
     foreach ($reversedResults as $row) {
-        $oldUrl = $row['_url'] ?? '';
-        $categoriesList = $row['categories'] ?? [1];
-        $createdAt = $row['created_at'] ?? date('Y-m-d H:i:s');
+            // 1. Lấy URL gốc VÀ GIỮ NÓ trong biến $oldUrl trước khi unset
+            $oldUrl = $row['_url'] ?? '';
+            $categoriesList = $row['categories'] ?? [1];
+            $createdAt = $row['created_at'] ?? date('Y-m-d H:i:s');
 
-        $mainImg = $row['_converted_main_image'] ?? null;
-        $thumbImg = $row['_converted_thumb_image'] ?? null;
+            $mainImg = $row['_converted_main_image'] ?? null;
+            $thumbImg = $row['_converted_thumb_image'] ?? null;
 
-        unset($row['_url'], $row['categories'], $row['_converted_main_image'], $row['_converted_thumb_image']);
+            // Xóa các key nội bộ khỏi $row để chuẩn bị insert SQL
+            unset($row['_url'], $row['categories'], $row['_converted_main_image'], $row['_converted_thumb_image']);
 
-        if (!empty($row) && !empty($row['title'])) {
-            $generatedSlug = createSlug($row['title']);
-
-            if ($isNewSchema) {
-                $cleanTitleStr = trim($row['title']);
-
-                $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_QUOT | JSON_HEX_APOS;
-
-                $insertData = [
-                    'user_id'    => 1,
-                    'title'      => json_encode(['vi' => $cleanTitleStr, 'en' => null], $jsonFlags),
-                    'is_active'  => 1,
-                    'created_at' => $createdAt,
-                    'updated_at' => $createdAt
-                ];
-
-                if (isset($row['summary']) && $row['summary'] !== null && trim($row['summary']) !== '') {
-                    $insertData['summary'] = json_encode(['vi' => trim($row['summary']), 'en' => null], $jsonFlags);
-                }
-
-                if (isset($row['content']) && $row['content'] !== null && trim($row['content']) !== '') {
-                    $rawContent = $row['content'];
-
-                    $rawContent = preg_replace('/<!--.*?-->/s', '', $rawContent);
-                    $rawContent = preg_replace('/<p>\s*<b><i>Đã Xem:.*?<\/i><\/b><\/p>/is', '', $rawContent);
-
-                    $cleanContent = str_replace(["\r", "\n", "\t"], ' ', $rawContent);
-                    $cleanContent = preg_replace('/\s+/', ' ', $cleanContent);
-
-                    $insertData['content'] = json_encode(['vi' => trim($cleanContent), 'en' => null], $jsonFlags);
-                }
-
-                if ($mainImg) {
-                    $imageArr = [
-                        'vi' => ['main' => $mainImg, 'cover' => null, 'cover_mobile' => null],
-                        'en' => ['main' => null, 'cover' => null, 'cover_mobile' => null]
-                    ];
-                    $insertData['image'] = json_encode($imageArr, $jsonFlags);
-                }
-
-                $cols = array_keys($insertData);
-                $escapedCols = array_map(fn($c) => "`" . $c . "`", $cols);
+            if (!empty($row) && !empty($row['title'])) {
                 
-                $escapedVals = array_map(function($val) {
-                    if (is_numeric($val)) return $val;
-                    return "'" . str_replace("'", "''", $val) . "'";
-                }, array_values($insertData));
+                $isFlatUrl = false;
+                $extractedSlug = '';
 
-                $sqlLines[] = "INSERT INTO `posts` (" . implode(', ', $escapedCols) . ") VALUES (" . implode(', ', $escapedVals) . ");";
-                
-                foreach ($categoriesList as $catId) {
-                    $sqlLines[] = "INSERT INTO `category_post` (`post_id`, `category_id`, `created_at`, `updated_at`) VALUES ((SELECT MAX(id) FROM `posts`), " . (int)$catId . ", '{$createdAt}', '{$createdAt}');";
-                }
-
-                $sqlLines[] = "INSERT INTO `slugs` (`slug`, `lang`, `target_type`, `target_id`, `status`, `created_at`, `updated_at`) VALUES ('{$generatedSlug}', 'vi', 'App\\Models\\Post', (SELECT MAX(id) FROM `posts`), 'using', '{$createdAt}', '{$createdAt}');";
-
+                // 2. Kiểm tra Flat URL dựa trên $oldUrl đã lưu ở trên
                 if (!empty($oldUrl)) {
-                    $sourcePath = parse_url($oldUrl, PHP_URL_PATH) ?? '';
-                    $targetPath = '/' . $generatedSlug;
-                    if (!empty($sourcePath)) {
-                        $sqlLines[] = "INSERT INTO `redirects` (`source_url`, `target_url`, `status_code`, `is_active`, `created_at`, `updated_at`) VALUES ('{$sourcePath}', '{$targetPath}', 301, 1, '{$createdAt}', '{$createdAt}');";
+                    // Làm sạch query parameters (?) và hash fragments (#)
+                    $cleanUrl = strtok($oldUrl, '?');
+                    $cleanUrl = strtok($cleanUrl, '#');
+
+                    // Lấy path sạch (ví dụ: "thong-bao-lich-nghi-le-30-4")
+                    $path = trim(parse_url($cleanUrl, PHP_URL_PATH) ?? '', '/');
+
+                    // Nếu path không rỗng và KHÔNG chứa '/' -> Flat URL chuẩn
+                    if (!empty($path) && strpos($path, '/') === false) {
+                        $isFlatUrl = true;
+                        // Loại bỏ đuôi extension nếu có
+                        $extractedSlug = preg_replace('/\.(html|htm|php)$/i', '', $path);
                     }
                 }
-            } else {
-                if ($mainImg) {
-                    $row['img_thumb'] = $thumbImg;
-                    $row['og_image'] = $mainImg;
+
+                // 3. Nếu là Flat URL -> Lấy LUÔN slug từ URL scan. Ngược lại mới fallback tạo slug từ title
+                if ($isFlatUrl && !empty($extractedSlug)) {
+                    $generatedSlug = $extractedSlug;
+                } else {
+                    $generatedSlug = createSlug($row['title']);
                 }
 
-                $columns = array_keys($row);
-                $escapedColumns = array_map(fn($col) => "`" . str_replace("`", "``", $col) . "`", $columns);
-                
-                $escapedValues = array_map(function($val) {
-                    if ($val === null) return 'NULL';
-                    return "'" . str_replace(["\\", "'"], ["\\\\", "''"], $val) . "'";
-                }, array_values($row));
+                if ($isNewSchema) {
+                    // Làm sạch tiêu đề tuyệt đối, loại bỏ HTML tags & chuỗi comment rác
+                    $cleanTitleStr = strip_tags($row['title']);
+                    $cleanTitleStr = preg_replace('/leave\s+a\s+comment/i', '', $cleanTitleStr);
+                    $cleanTitleStr = trim(preg_replace('/\s+/', ' ', $cleanTitleStr));
 
-                $sqlLines[] = "INSERT INTO `posts` (" . implode(', ', $escapedColumns) . ") VALUES (" . implode(', ', $escapedValues) . ");";
+                    $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_QUOT | JSON_HEX_APOS;
+
+                    $insertData = [
+                        'user_id'    => 1,
+                        'title'      => json_encode(['vi' => $cleanTitleStr, 'en' => null], $jsonFlags),
+                        'is_active'  => 1,
+                        'created_at' => $createdAt,
+                        'updated_at' => $createdAt
+                    ];
+
+                    if (isset($row['summary']) && $row['summary'] !== null && trim($row['summary']) !== '') {
+                        $insertData['summary'] = json_encode(['vi' => trim($row['summary']), 'en' => null], $jsonFlags);
+                    }
+
+                    if (isset($row['content']) && $row['content'] !== null && trim($row['content']) !== '') {
+                        $rawContent = $row['content'];
+                        $rawContent = preg_replace('//s', '', $rawContent);
+                        $rawContent = preg_replace('/<p>\s*<b><i>Đã Xem:.*?<\/i><\/b><\/p>/is', '', $rawContent);
+
+                        $cleanContent = str_replace(["\r", "\n", "\t"], ' ', $rawContent);
+                        $cleanContent = preg_replace('/\s+/', ' ', $cleanContent);
+
+                        $insertData['content'] = json_encode(['vi' => trim($cleanContent), 'en' => null], $jsonFlags);
+                    }
+
+                    if ($mainImg) {
+                        $imageArr = [
+                            'vi' => ['main' => $mainImg, 'cover' => null, 'cover_mobile' => null],
+                            'en' => ['main' => null, 'cover' => null, 'cover_mobile' => null]
+                        ];
+                        $insertData['image'] = json_encode($imageArr, $jsonFlags);
+                    }
+
+                    $cols = array_keys($insertData);
+                    $escapedCols = array_map(fn($c) => "`" . $c . "`", $cols);
+                    
+                    $escapedVals = array_map(function($val) {
+                        if (is_numeric($val)) return $val;
+                        return "'" . str_replace("'", "''", $val) . "'";
+                    }, array_values($insertData));
+
+                    $sqlLines[] = "INSERT INTO `posts` (" . implode(', ', $escapedCols) . ") VALUES (" . implode(', ', $escapedVals) . ");";
+                    
+                    foreach ($categoriesList as $catId) {
+                        $sqlLines[] = "INSERT INTO `category_post` (`post_id`, `category_id`, `created_at`, `updated_at`) VALUES ((SELECT MAX(id) FROM `posts`), " . (int)$catId . ", '{$createdAt}', '{$createdAt}');";
+                    }
+
+                    $sqlLines[] = "INSERT INTO `slugs` (`slug`, `lang`, `target_type`, `target_id`, `status`, `created_at`, `updated_at`) VALUES ('{$generatedSlug}', 'vi', 'App\\Models\\Post', (SELECT MAX(id) FROM `posts`), 'using', '{$createdAt}', '{$createdAt}');";
+
+                    // CHỈ TẠO REDIRECT NẾU KHÔNG PHẢI LÀ FLAT URL
+                    if (!$isFlatUrl && !empty($oldUrl)) {
+                        $sourcePath = parse_url($oldUrl, PHP_URL_PATH) ?? '';
+                        $targetPath = '/' . $generatedSlug;
+                        if (!empty($sourcePath)) {
+                            $sqlLines[] = "INSERT INTO `redirects` (`source_url`, `target_url`, `status_code`, `is_active`, `created_at`, `updated_at`) VALUES ('{$sourcePath}', '{$targetPath}', 301, 1, '{$createdAt}', '{$createdAt}');";
+                        }
+                    }
+                } else {
+                    if ($mainImg) {
+                        $row['img_thumb'] = $thumbImg;
+                        $row['og_image'] = $mainImg;
+                    }
+
+                    $columns = array_keys($row);
+                    $escapedColumns = array_map(fn($col) => "`" . str_replace("`", "``", $col) . "`", $columns);
+                    
+                    $escapedValues = array_map(function($val) {
+                        if ($val === null) return 'NULL';
+                        return "'" . str_replace(["\\", "'"], ["\\\\", "''"], $val) . "'";
+                    }, array_values($row));
+
+                    $sqlLines[] = "INSERT INTO `posts` (" . implode(', ', $escapedColumns) . ") VALUES (" . implode(', ', $escapedVals) . ");";
+                }
             }
         }
-    }
 
     file_put_contents($outputFile, json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
     file_put_contents($sqlFile, implode("\n\n", $sqlLines));
@@ -689,7 +830,12 @@ function processAndCleanContentHtml(string $rawHtml, string $articleUrl, string 
 
     $dom = new \DOMDocument('1.0', 'UTF-8');
     libxml_use_internal_errors(true);
-    $dom->loadHTML('<?xml encoding="utf-8" ?><div>' . mb_convert_encoding($rawHtml, 'HTML-ENTITIES', 'UTF-8') . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+    $dom->loadHTML(
+        '<?xml encoding="utf-8"?>' .
+        '<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></head>' .
+        '<body><div>' . $rawHtml . '</div></body>',
+        LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
+    );
     libxml_clear_errors();
 
     if (!empty($excludeSel)) {
@@ -747,11 +893,17 @@ function processAndCleanContentHtml(string $rawHtml, string $articleUrl, string 
         $node->removeAttribute('srcset');
     }
 
-    $hrefs = $xpath->query('//*[@href]');
-    foreach ($hrefs as $node) {
-        $node->setAttribute('data-href', $node->getAttribute('href'));
-        $node->removeAttribute('href');
-    }
+    // Chỉ đổi href thành data-href đối với các link KHÔNG bắt đầu bằng dấu #
+        $hrefs = $xpath->query('//*[@href]');
+        foreach ($hrefs as $node) {
+            $hrefVal = trim($node->getAttribute('href'));
+            
+            // Nếu href KHÔNG bắt đầu bằng # thì mới đổi sang data-href
+            //if (strpos($hrefVal, '#') !== 0) {
+            //    $node->setAttribute('data-href', $hrefVal);
+            //    $node->removeAttribute('href');
+            //}
+        }
 
     $inputImages = $xpath->query('//input[@type="image"]');
     foreach ($inputImages as $input) {
@@ -797,6 +949,7 @@ function processAndSaveMultiResImages(string $url, Client $client, string $uploa
         return $url;
     }
 
+    // Chuẩn hóa đường dẫn URL
     $parsedUrl = parse_url($url);
     if (isset($parsedUrl['path'])) {
         $pathParts = explode('/', $parsedUrl['path']);
@@ -808,7 +961,11 @@ function processAndSaveMultiResImages(string $url, Client $client, string $uploa
     $randName = generateRandomString(15);
     $targetWebpFileName = $randName . '.webp';
 
+    // Đường dẫn đích cho 3 kích thước
     $uploadFilePath = $uploadFullDir . $targetWebpFileName;
+    $mediumFilePath = str_replace('/uploads/', '/mediums/', $uploadFullDir) . $targetWebpFileName;
+    $thumbFilePath  = str_replace('/uploads/', '/thumbs/', $uploadFullDir) . $targetWebpFileName;
+
     $cdnUrl = "https://media.sachicloud.io.vn/store/{$projectCode}/uploads/{$yearDir}/{$monthDir}/{$targetWebpFileName}";
 
     if (file_exists($uploadFilePath)) {
@@ -818,11 +975,91 @@ function processAndSaveMultiResImages(string $url, Client $client, string $uploa
     try {
         $res = $client->get($url, ['connect_timeout' => 5, 'timeout' => 10]);
         $imageContent = (string)$res->getBody();
-        file_put_contents($uploadFilePath, $imageContent);
+
+        // 1. Resize & Lưu phiên bản Main (2000x2000, Quality 0.85)
+        resizeAndSaveWebp($imageContent, $uploadFilePath, 2000, 2000, 85);
+
+        // 2. Resize & Lưu phiên bản Medium (800x800, Quality 0.80)
+        resizeAndSaveWebp($imageContent, $mediumFilePath, 800, 800, 80);
+
+        // 3. Resize & Lưu phiên bản Thumb (400x400, Quality 0.75)
+        resizeAndSaveWebp($imageContent, $thumbFilePath, 400, 400, 75);
+
         return $cdnUrl;
     } catch (\Exception $e) {
         return $url;
     }
+}
+
+function resizeAndSaveWebp(string $imageContent, string $destinationPath, int $maxWidth, int $maxHeight, int $quality): bool {
+    // Ưu tiên dùng Imagick nếu hệ thống hỗ trợ
+    if (extension_loaded('imagick')) {
+        try {
+            $imagick = new \Imagick();
+            $imagick->readImageBlob($imageContent);
+
+            // Xử lý ảnh GIF động/Animated WebP: Chỉ lấy khung hình đầu tiên [0]
+            if ($imagick->getNumberImages() > 1) {
+                $firstFrame = $imagick->coalesceImages();
+                $imagick = $firstFrame[0];
+            }
+
+            $origWidth = $imagick->getImageWidth();
+            $origHeight = $imagick->getImageHeight();
+
+            // Tính toán tỷ lệ giữ nguyên Aspect Ratio (Mode: Max)
+            if ($origWidth > $maxWidth || $origHeight > $maxHeight) {
+                $ratio = min($maxWidth / $origWidth, $maxHeight / $origHeight);
+                $newWidth = (int)round($origWidth * $ratio);
+                $newHeight = (int)round($origHeight * $ratio);
+                $imagick->resizeImage($newWidth, $newHeight, \Imagick::FILTER_LANCZOS, 1);
+            }
+
+            $imagick->setImageFormat('webp');
+            $imagick->setImageCompressionQuality($quality);
+            $imagick->stripImage(); // Bỏ hoàn toàn EXIF/Metadata thừa
+
+            $result = $imagick->writeImage($destinationPath);
+            $imagick->clear();
+            $imagick->destroy();
+            return $result;
+        } catch (\Exception $e) {
+            // Trường hợp Imagick lỗi sẽ fallback xuống GD Library
+        }
+    }
+
+    // Phương án dự phòng: Sử dụng GD Library
+    $srcImage = @imagecreatefromstring($imageContent);
+    if ($srcImage === false) {
+        return (bool)file_put_contents($destinationPath, $imageContent);
+    }
+
+    $origWidth = imagesx($srcImage);
+    $origHeight = imagesy($srcImage);
+
+    if ($origWidth > $maxWidth || $origHeight > $maxHeight) {
+        $ratio = min($maxWidth / $origWidth, $maxHeight / $origHeight);
+        $newWidth = (int)round($origWidth * $ratio);
+        $newHeight = (int)round($origHeight * $ratio);
+    } else {
+        $newWidth = $origWidth;
+        $newHeight = $origHeight;
+    }
+
+    $dstImage = imagecreatetruecolor($newWidth, $newHeight);
+
+    // Giữ kênh trong suốt (Alpha channel) cho PNG/WebP
+    imagealphablending($dstImage, false);
+    imagesavealpha($dstImage, true);
+
+    imagecopyresampled($dstImage, $srcImage, 0, 0, 0, 0, $newWidth, $newHeight, $origWidth, $origHeight);
+
+    $result = imagewebp($dstImage, $destinationPath, $quality);
+
+    imagedestroy($srcImage);
+    imagedestroy($dstImage);
+
+    return $result;
 }
 
 function makeAbsoluteUrl(string $url, string $baseUrl): string {
