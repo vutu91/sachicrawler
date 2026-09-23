@@ -1,2 +1,5 @@
 config.php
 vendor/
+public_new/
+public/
+storage/
