@@ -1,46 +1,343 @@
 {
     "project_code": "1049",
     "mode": "mode2",
-    "mode1_category": "1",
-    "manual_links": "",
     "categories": [
-        "6"
+        {
+            "category": "Giới thiệu chung",
+            "main_url": "https:\/\/imcs.vn\/gioi-thieu.html",
+            "page_pattern": "https:\/\/imcs.vn\/gioi-thieu.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/gioi-thieu\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Cơ cấu tổ chức",
+            "main_url": "https:\/\/imcs.vn\/co-cau-to-chuc.html",
+            "page_pattern": "https:\/\/imcs.vn\/co-cau-to-chuc.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/co-cau-to-chuc\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Tầm nhìn",
+            "main_url": "https:\/\/imcs.vn\/tam-nhin.html",
+            "page_pattern": "https:\/\/imcs.vn\/tam-nhin.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/tam-nhin\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Sứ mệnh",
+            "main_url": "https:\/\/imcs.vn\/su-menh.html",
+            "page_pattern": "https:\/\/imcs.vn\/su-menh.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/su-menh\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Giá trị cốt lõi",
+            "main_url": "https:\/\/imcs.vn\/gia-tri-cot-loi.html",
+            "page_pattern": "https:\/\/imcs.vn\/gia-tri-cot-loi.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/gia-tri-cot-loi\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Thư viện hình ảnh",
+            "main_url": "https:\/\/imcs.vn\/thu-vien-anh.html",
+            "page_pattern": "https:\/\/imcs.vn\/thu-vien-anh.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/thu-vien-anh\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Video",
+            "main_url": "https:\/\/imcs.vn\/video.html",
+            "page_pattern": "https:\/\/imcs.vn\/video.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/video\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Tin tức IMCS",
+            "main_url": "https:\/\/imcs.vn\/tin-tuc-imcs.html",
+            "page_pattern": "https:\/\/imcs.vn\/tin-tuc-imcs.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/tin-tuc-imcs\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Tin tức thị trường",
+            "main_url": "https:\/\/imcs.vn\/tin-tuc-thi-truong.html",
+            "page_pattern": "https:\/\/imcs.vn\/tin-tuc-thi-truong.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/tin-tuc-thi-truong\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Kinh doanh dịch vụ Quản lý bất động sản",
+            "main_url": "https:\/\/imcs.vn\/kinh-doanh-dvql-bat-dong-san.html",
+            "page_pattern": "https:\/\/imcs.vn\/kinh-doanh-dvql-bat-dong-san.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/kinh-doanh-dvql-bat-dong-san\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Khu Công nghiệp Taseco Đồng Văn 3",
+            "main_url": "https:\/\/imcs.vn\/khu-cong-nghiep-taseco-dong-van-3.html",
+            "page_pattern": "https:\/\/imcs.vn\/khu-cong-nghiep-taseco-dong-van-3.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/khu-cong-nghiep-taseco-dong-van-3\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Tòa nhà Han Jardin - NO1-T6,T7",
+            "main_url": "https:\/\/imcs.vn\/toa-nha-han-jardin-no1-t6,t7.html",
+            "page_pattern": "https:\/\/imcs.vn\/toa-nha-han-jardin-no1-t6,t7.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/toa-nha-han-jardin-no1-t6,t7\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Tòa nhà ICON 4 số 243 Đê La Thành",
+            "main_url": "https:\/\/imcs.vn\/toa-nha-icon-4-so-243-de-la-thanh.html",
+            "page_pattern": "https:\/\/imcs.vn\/toa-nha-icon-4-so-243-de-la-thanh.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/toa-nha-icon-4-so-243-de-la-thanh\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Tòa nhà N01-T4 Khu Đoàn Ngoại Giao",
+            "main_url": "https:\/\/imcs.vn\/N01T4-phu-my-complex-.html",
+            "page_pattern": "https:\/\/imcs.vn\/N01T4-phu-my-complex-.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/N01T4-phu-my-complex-\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Tòa nhà N03-T2 Khu Đoàn Ngoại Giao",
+            "main_url": "https:\/\/imcs.vn\/N03T2-taseco-complex.html",
+            "page_pattern": "https:\/\/imcs.vn\/N03T2-taseco-complex.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/N03T2-taseco-complex\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Tòa nhà N02-T1 Khu Đoàn Ngoại Giao",
+            "main_url": "https:\/\/imcs.vn\/N02T1-khu-doan-ngoai-giao.html",
+            "page_pattern": "https:\/\/imcs.vn\/N02T1-khu-doan-ngoai-giao.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/N02T1-khu-doan-ngoai-giao\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Đào tạo quản lý vận hành nhà chung cư",
+            "main_url": "https:\/\/imcs.vn\/dao-tao-quan-ly-van-hanh-nha-chung-cu.html",
+            "page_pattern": "https:\/\/imcs.vn\/dao-tao-quan-ly-van-hanh-nha-chung-cu.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/dao-tao-quan-ly-van-hanh-nha-chung-cu\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Kinh doanh bất động sản",
+            "main_url": "https:\/\/imcs.vn\/kinh-doanh-dich-vu-quan-ly-bat-dong-san.html",
+            "page_pattern": "https:\/\/imcs.vn\/kinh-doanh-dich-vu-quan-ly-bat-dong-san.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/kinh-doanh-dich-vu-quan-ly-bat-dong-san\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Kinh doanh dịch vụ giá trị gia tăng",
+            "main_url": "https:\/\/imcs.vn\/kinh-doanh-dich-vu-gia-tri-gia-tang.html",
+            "page_pattern": "https:\/\/imcs.vn\/kinh-doanh-dich-vu-gia-tri-gia-tang.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/kinh-doanh-dich-vu-gia-tri-gia-tang\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Dịch vụ làm sạch tại căn hộ",
+            "main_url": "https:\/\/imcs.vn\/dich-vu-lam-sach-tai-can-ho.html",
+            "page_pattern": "https:\/\/imcs.vn\/dich-vu-lam-sach-tai-can-ho.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/dich-vu-lam-sach-tai-can-ho\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Dịch vụ phun diệt côn trùng tại căn hộ",
+            "main_url": "https:\/\/imcs.vn\/dich-vu-phun-diet-con-trung-tai-can-ho.html",
+            "page_pattern": "https:\/\/imcs.vn\/dich-vu-phun-diet-con-trung-tai-can-ho.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/dich-vu-phun-diet-con-trung-tai-can-ho\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Dịch vụ tổ chức tiệc",
+            "main_url": "https:\/\/imcs.vn\/dich-vu-to-chuc-tiec.html",
+            "page_pattern": "https:\/\/imcs.vn\/dich-vu-to-chuc-tiec.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/dich-vu-to-chuc-tiec\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Dịch vụ sửa chữa 24\/7 căn hộ",
+            "main_url": "https:\/\/imcs.vn\/dich-vu-sua-chua.html",
+            "page_pattern": "https:\/\/imcs.vn\/dich-vu-sua-chua.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/dich-vu-sua-chua\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Maketing và tư vấn cho thuê căn hộ",
+            "main_url": "https:\/\/imcs.vn\/maketing-va-tu-van-cho-thue-can-ho.html",
+            "page_pattern": "https:\/\/imcs.vn\/maketing-va-tu-van-cho-thue-can-ho.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/maketing-va-tu-van-cho-thue-can-ho\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Kinh doanh chuỗi trung tâm tập luyện LUCKY FITNESS",
+            "main_url": "https:\/\/imcs.vn\/LUCKY-FITNESS-YOGA-POOL.html",
+            "page_pattern": "https:\/\/imcs.vn\/LUCKY-FITNESS-YOGA-POOL.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/LUCKY-FITNESS-YOGA-POOL\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Kinh doanh dịch vụ nhà hàng",
+            "main_url": "https:\/\/imcs.vn\/kinh-doanh-dich-vu-nha-hang.html",
+            "page_pattern": "https:\/\/imcs.vn\/kinh-doanh-dich-vu-nha-hang.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/kinh-doanh-dich-vu-nha-hang\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Lucky Cafe & Restaurant ICON4",
+            "main_url": "https:\/\/imcs.vn\/lucky-cafe-restaurant-icon4.html",
+            "page_pattern": "https:\/\/imcs.vn\/lucky-cafe-restaurant-icon4.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/lucky-cafe-restaurant-icon4\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Lucky Cafe & Restaurant N01-T4",
+            "main_url": "https:\/\/imcs.vn\/nha-hang-lucky-cafe-restaurant.html",
+            "page_pattern": "https:\/\/imcs.vn\/nha-hang-lucky-cafe-restaurant.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/nha-hang-lucky-cafe-restaurant\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "CANTEEN",
+            "main_url": "https:\/\/imcs.vn\/canteen.html",
+            "page_pattern": "https:\/\/imcs.vn\/canteen.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/canteen\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Các hoạt động đoàn thể",
+            "main_url": "https:\/\/imcs.vn\/cac-hoat-dong-doan-the.html",
+            "page_pattern": "https:\/\/imcs.vn\/cac-hoat-dong-doan-the.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/cac-hoat-dong-doan-the\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        },
+        {
+            "category": "Trách nhiệm xã hội",
+            "main_url": "https:\/\/imcs.vn\/trach-nhiem-xa-hoi.html",
+            "page_pattern": "https:\/\/imcs.vn\/trach-nhiem-xa-hoi.html?page=*",
+            "article_pattern": "https:\/\/imcs.vn\/trach-nhiem-xa-hoi\/*.html",
+            "list_box_selector": ".main_list_news > ul > li",
+            "list_thumb_selector": "a.panel_img img",
+            "list_date_selector": "",
+            "list_summary_selector": ".panel_txt > p"
+        }
     ],
-    "main_urls": [
-        "https:\/\/imcs.vn\/tin-tuc-imcs.html"
+    "manual_links": {
+        "category": 102,
+        "urls": []
+    },
+    "fields": [
+        {
+            "key": "title",
+            "selector": ".news_dtw > h1",
+            "exclude": ""
+        },
+        {
+            "key": "img",
+            "selector": "meta[property=\"og:image\"]",
+            "exclude": ""
+        },
+        {
+            "key": "desc",
+            "selector": "meta[name=\"description\"]",
+            "exclude": ""
+        },
+        {
+            "key": "desc_full",
+            "selector": ".news_dtw",
+            "exclude": "h1, .news_social"
+        }
     ],
-    "page_patterns": [
-        "https:\/\/imcs.vn\/tin-tuc-imcs.html?page=*"
-    ],
-    "article_patterns": [
-        "https:\/\/imcs.vn\/tin-tuc-imcs\/*"
-    ],
-    "list_box_selectors": [
-        ".main_list_news"
-    ],
-    "list_thumb_selectors": [
-        ".panel_img img"
-    ],
-    "list_date_selectors": [
-        ""
-    ],
-    "list_summary_selectors": [
-        ".panel_txt p"
-    ],
-    "field_keys": [
-        "title",
-        "content",
-        ""
-    ],
-    "field_selectors": [
-        ".news_dtw h1",
-        ".news_dtw",
-        ""
-    ],
-    "field_excludes": [
-        "",
-        "h1,.news_social clearfix",
-        ""
-    ],
-    "updated_at": "2026-09-11 11:36:19"
+    "updated_at": "2026-09-24 03:02:45"
 }

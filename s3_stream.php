@@ -1,7 +1,5 @@
 <?php
 
-// D:\laragon\www\1-sachicrawler\s3_stream.php
-
 require __DIR__ . '/vendor/autoload.php';
 
 use Aws\S3\S3Client;
@@ -10,6 +8,7 @@ use Aws\CommandPool;
 
 header('Content-Type: text/event-stream');
 header('Cache-Control: no-cache');
+header('Connection: keep-alive');
 header('X-Accel-Buffering: no');
 
 function sendStreamLog($message, $type = 'info', $data = null) {
@@ -37,7 +36,6 @@ if (!is_dir($publicNewDir)) {
     exit;
 }
 
-// Quét toàn bộ file trong các thư mục uploads, mediums, thumbs
 function getFileList($dir) {
     if (!is_dir($dir)) return [];
     $files = [];
@@ -80,12 +78,9 @@ try {
     exit;
 }
 
-// Chuẩn bị danh sách Task upload
 $allUploadTasks = [];
 foreach ($allFiles as $filePath) {
-    // Lấy relative path ngắn gọn (vd: uploads/2026/09/abc.webp)
     $relPath = ltrim(str_replace('\\', '/', substr($filePath, strlen($publicNewDir))), '/');
-    
     $allUploadTasks[] = [
         'path' => $filePath,
         'rel'  => $relPath
@@ -102,7 +97,6 @@ sendStreamLog("--- Bắt đầu Upload song song ({$concurrency} luồng) lên S
 $commands = function () use ($allUploadTasks, $s3Client, $s3Config, $projectCode) {
     foreach ($allUploadTasks as $task) {
         $s3Key = $projectCode . '/' . $task['rel'];
-
         yield $s3Client->getCommand('PutObject', [
             'Bucket'      => $s3Config['bucket'],
             'Key'         => $s3Key,
@@ -120,20 +114,16 @@ $pool = new CommandPool($s3Client, $commands(), [
     'fulfilled'   => function ($result, $iteratorIndex) use (&$completed, &$successCount, $total, $s3Config, $allUploadTasks, $projectCode) {
         $completed++;
         $successCount++;
-        
         $task = $allUploadTasks[$iteratorIndex];
         $s3Key = $projectCode . '/' . $task['rel'];
         $fileUrl = rtrim($s3Config['base_url'], '/') . '/' . $s3Key;
-
         sendStreamLog("[{$completed}/{$total}] Thành công: {$s3Key}", "success", ['_url' => $fileUrl]);
     },
     'rejected'    => function ($reason, $iteratorIndex) use (&$completed, &$failCount, $total, $allUploadTasks, $projectCode) {
         $completed++;
         $failCount++;
-
         $task = $allUploadTasks[$iteratorIndex] ?? [];
         $s3Key = isset($task['rel']) ? ($projectCode . '/' . $task['rel']) : 'Unknown';
-
         sendStreamLog("[{$completed}/{$total}] LỖI: {$s3Key} - " . $reason->getMessage(), "error");
     },
 ]);
